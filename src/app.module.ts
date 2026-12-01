@@ -7,6 +7,8 @@ import { ZodValidationPipe } from './common/zod/index.js';
 import { validateEnv } from './config/env.schema.js';
 import { HealthModule } from './health/health.module.js';
 import { LoggerModule } from './logger/logger.module.js';
+import { NotificationModule } from './notification/notification.module.js';
+import { RedisModule } from './redis/redis.module.js';
 
 @Module({
   imports: [
@@ -18,6 +20,8 @@ import { LoggerModule } from './logger/logger.module.js';
     }),
     HealthModule,
     LoggerModule,
+    RedisModule,
+    NotificationModule,
   ],
   providers: [
     { provide: APP_PIPE, useClass: ZodValidationPipe },
