@@ -2,12 +2,13 @@ import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { APP_FILTER, APP_PIPE } from '@nestjs/core';
 
+import { AlertsModule } from './alerts/alerts.module.js';
 import { AllExceptionsFilter } from './common/filters/index.js';
 import { ZodValidationPipe } from './common/zod/index.js';
 import { validateEnv } from './config/env.schema.js';
 import { HealthModule } from './health/health.module.js';
 import { LoggerModule } from './logger/logger.module.js';
-import { NotificationModule } from './notification/notification.module.js';
+import { NotificationsModule } from './notifications/notifications.module.js';
 import { RedisModule } from './redis/redis.module.js';
 
 @Module({
@@ -21,7 +22,8 @@ import { RedisModule } from './redis/redis.module.js';
     HealthModule,
     LoggerModule,
     RedisModule,
-    NotificationModule,
+    NotificationsModule,
+    AlertsModule,
   ],
   providers: [
     { provide: APP_PIPE, useClass: ZodValidationPipe },
